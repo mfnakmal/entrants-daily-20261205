@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const sourcePath = join(import.meta.dirname, 'BOUNTY.json');
-const targetDir = '/output';
+const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const targetPath = join(targetDir, 'BOUNTY.json');
 
 function abort(reason: string): never {
